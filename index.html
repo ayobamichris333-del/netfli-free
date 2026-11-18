@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>NETFLI FREE — Watch together</title>
+<style>
+:root{--bg:#090b12;--panel:#141824;--muted:#aab1c2;--red:#e50914;--line:#252b3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#08090e;position:sticky;top:0;z-index:5;border-bottom:1px solid #202432}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:var(--red)}.logo span{color:#fff}
+nav{display:flex;gap:20px;align-items:center}nav a{color:#ddd;text-decoration:none;font-size:14px}
+button{border:0;border-radius:6px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--red);color:#fff}.ghost{background:#272d3b;color:#fff}
+main{max-width:1200px;margin:auto;padding:0 5% 60px}
+.hero{min-height:360px;margin:24px 0 34px;border-radius:14px;padding:42px;display:flex;align-items:end;background:linear-gradient(90deg,rgba(4,6,12,.97),rgba(4,6,12,.55),rgba(4,6,12,.12)),linear-gradient(0deg,#0b0d14,transparent),url('https://images.unsplash.com/photo-1489599849927-2ee91c9b7e0d?auto=format&fit=crop&w=1400&q=85') center/cover}
+.hero-content{max-width:520px}.eyebrow{color:#ff6a72;font-weight:bold;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,6vw,58px);margin:12px 0}.hero p{color:#d2d5de;line-height:1.6}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.section-head h2{font-size:21px;margin:0}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:8px}.chip{background:#202636;color:#dce1eb;border:1px solid #30384b;border-radius:30px;padding:9px 15px;white-space:nowrap}.chip.active{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:16px}.movie{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;cursor:pointer;transition:transform .18s}.movie:hover{transform:translateY(-4px)}.poster{height:210px;background:#252b39 center/cover;display:flex;align-items:center;justify-content:center;color:#bbc2d2;font-size:13px;text-align:center;padding:12px}.movie-info{padding:11px}.movie-info strong{display:block;font-size:14px;margin-bottom:6px}.movie-info small{color:var(--muted)}
+.search{background:#171c29;border:1px solid #343b4d;border-radius:7px;color:white;padding:11px 13px;width:min(260px,48vw)}
+.notice{margin-top:30px;padding:15px;background:#171c29;border:1px solid #343b4d;border-radius:8px;color:#c4cada;font-size:13px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:24px 5%;color:#8992a5;text-align:center;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(440px,100%);background:#171c29;border:1px solid #343b4d;border-radius:12px;padding:24px;position:relative}.dialog h2{margin-top:0}.dialog input{width:100%;padding:13px;margin:7px 0 13px;border-radius:6px;border:1px solid #3b4356;background:#0d111b;color:#fff}.dialog .close{position:absolute;right:14px;top:12px;background:transparent;color:#fff;font-size:22px;padding:4px}
+#playerBox{display:none;margin:18px 0;background:#000;border-radius:10px;overflow:hidden}#playerBox video{width:100%;max-height:65vh}
+@media(max-width:600px){header{padding:0 4%}nav{gap:9px}nav a{display:none}.hero{padding:24px;min-height:330px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:190px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NETFLI <span>FREE</span></div>
+  <nav><a href="#home">Home</a><a href="#browse">Movies</a><a href="#browse">Series</a><button class="ghost" id="accountBtn">Sign in</button></nav>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">YOUR ENTERTAINMENT. YOUR WAY.</div>
+      <h1>Movies for everyone.</h1>
+      <p>Discover films and series across genres. Create a free account to save your favourites and enjoy the catalogue.</p>
+      <button class="primary" id="browseBtn">Explore movies</button>
+    </div>
+  </section>
+  <div class="section-head" id="browse"><h2>Browse movies</h2><input class="search" id="search" placeholder="Search titles..." aria-label="Search titles"></div>
+  <div class="filters" id="filters">
+    <button class="chip active" data-category="All">All</button>
+    <button class="chip" data-category="Action">Action</button>
+    <button class="chip" data-category="Comedy">Comedy</button>
+    <button class="chip" data-category="Drama">Drama</button>
+    <button class="chip" data-category="Animation">Animation</button>
+    <button class="chip" data-category="Documentary">Documentary</button>
+  </div>
+  <div id="playerBox"><video id="player" controls playsinline></video></div>
+  <div class="grid" id="movieGrid"></div>
+  <div class="notice"><strong>Starter version:</strong> This is the first front-end build. The sample catalogue is demonstration content, not a library of licensed films. Before public launch, add films you own or have permission to stream, connect secure account authentication, and host video files through a suitable streaming provider.</div>
+</main>
+<footer>© <span id="year"></span> NETFLI FREE · Free access does not mean unlicensed content.</footer>
+
+<div class="modal" id="authModal">
+ <div class="dialog">
+  <button class="close" id="closeModal" aria-label="Close">×</button>
+  <h2 id="authTitle">Create your free account</h2>
+  <p style="color:#aab1c2;font-size:14px">This starter demo stores an account on this device only.</p>
+  <form id="authForm">
+   <label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com">
+   <label for="password">Password</label><input id="password" type="password" minlength="6" required placeholder="At least 6 characters">
+   <button class="primary" style="width:100%" type="submit" id="authSubmit">Create free account</button>
+  </form>
+  <p style="font-size:13px;color:#aab1c2">Already registered? <a href="#" id="toggleAuth" style="color:#ff6b73">Sign in</a></p>
+  <p id="authMessage" role="status" style="font-size:13px"></p>
+ </div>
+</div>
+<script>
+const movies=[
+ {title:"Big Buck Bunny",genre:"Animation",year:"2008",desc:"An animated comedy short.",poster:"https://peach.blender.org/wp-content/uploads/title_anouncement.jpg",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"},
+ {title:"Sintel",genre:"Drama",year:"2010",desc:"A fantasy adventure short film.",poster:"https://durian.blender.org/wp-content/uploads/2010/05/sintel_poster.jpg",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"},
+ {title:"Tears of Steel",genre:"Action",year:"2012",desc:"A science-fiction short film.",poster:"https://mango.blender.org/wp-content/uploads/2013/05/01_thom_celia_bridge.jpg",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"},
+ {title:"Elephant Dream",genre:"Animation",year:"2006",desc:"An experimental animated short.",poster:"https://orange.blender.org/wp-content/themes/orange/images/media/gallery/s1_proog.jpg",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"},
+ {title:"Sample Comedy",genre:"Comedy",year:"Demo",desc:"A placeholder for your licensed comedy films.",poster:"",video:""},
+ {title:"African Stories",genre:"Drama",year:"Demo",desc:"A placeholder for licensed African films.",poster:"",video:""},
+ {title:"Wild Planet",genre:"Documentary",year:"Demo",desc:"A placeholder for documentaries you can stream.",poster:"",video:""},
+ {title:"Action Zone",genre:"Action",year:"Demo",desc:"A placeholder for licensed action films.",poster:"",video:""}
+];
+let category="All";
+const grid=document.getElementById("movieGrid");
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=movies.filter(m=>(category==="All"||m.genre===category)&&m.title.toLowerCase().includes(q));
+ grid.innerHTML=list.map((m,i)=>`<article class="movie" data-title="${m.title.replaceAll('"','&quot;')}"><div class="poster" style="${m.poster?`background-image:url('${m.poster}')`:''}">${m.poster?'':m.title}</div><div class="movie-info"><strong>${m.title}</strong><small>${m.genre} · ${m.year}</small></div></article>`).join("")||'<p style="color:#aab1c2">No titles found.</p>';
+ grid.querySelectorAll(".movie").forEach(card=>card.addEventListener("click",()=>playMovie(card.dataset.title)));
+}
+function playMovie(title){
+ const m=movies.find(x=>x.title===title),box=document.getElementById("playerBox"),video=document.getElementById("player");
+ if(!m||!m.video){alert("This is a catalogue placeholder. Add a film you own or are licensed to stream before enabling playback.");return;}
+ box.style.display="block";video.src=m.video;box.scrollIntoView({behavior:"smooth",block:"center"});video.play().catch(()=>{});
+}
+document.getElementById("filters").addEventListener("click",e=>{if(e.target.matches("button[data-category]")){category=e.target.dataset.category;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===e.target));render();}});
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("browseBtn").onclick=()=>document.getElementById("browse").scrollIntoView({behavior:"smooth"});
+const modal=document.getElementById("authModal");let signin=false;
+function openAuth(){modal.classList.add("show");document.getElementById("authMessage").textContent="";}
+document.getElementById("accountBtn").onclick=openAuth;
+document.getElementById("closeModal").onclick=()=>modal.classList.remove("show");
+document.getElementById("toggleAuth").onclick=e=>{e.preventDefault();signin=!signin;document.getElementById("authTitle").textContent=signin?"Sign in to NETFLI FREE":"Create your free account";document.getElementById("authSubmit").textContent=signin?"Sign in":"Create free account";document.getElementById("toggleAuth").textContent=signin?"Create an account":"Sign in";};
+document.getElementById("authForm").onsubmit=e=>{e.preventDefault();const email=document.getElementById("email").value.trim().toLowerCase(),password=document.getElementById("password").value;let users=JSON.parse(localStorage.getItem("netfliUsers")||"{}");if(signin){if(users[email]===password){localStorage.setItem("netfliCurrentUser",email);document.getElementById("authMessage").textContent="Signed in on this device.";document.getElementById("accountBtn").textContent="My account";}else{document.getElementById("authMessage").textContent="Account not found or password incorrect.";}}else{if(users[email]){document.getElementById("authMessage").textContent="This email already has an account. Please sign in.";return;}users[email]=password;localStorage.setItem("netfliUsers",JSON.stringify(users));localStorage.setItem("netfliCurrentUser",email);document.getElementById("authMessage").textContent="Your demo account has been created on this device.";document.getElementById("accountBtn").textContent="My account";}};
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
