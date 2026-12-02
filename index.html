@@ -30,7 +30,7 @@ const starter=[
 {title:"The Runner",year:2026,genre:"Action",overview:"A woman races across London to save her kidnapped son in a high-pressure action thriller."},
 {title:"Onslaught",year:2026,genre:"Science Fiction",overview:"A military sniper fights to protect her daughter when genetically engineered soldiers escape."}
 ];
-let allMovies=[...starter],freeFilms=[],activeFilter='all',page='home',favs=JSON.parse(localStorage.getItem('netfli_favs')||'[]'),omdbKey=localStorage.getItem('netfli_omdb_key')||'';
+let allMovies=[...starter],freeFilms=[],activeFilter='all',page='home',favs=JSON.parse(localStorage.getItem('netfli_favs')||'[]'),omdbKey=localStorage.getItem('netfli_omdb_key')||'8ae24e81';
 const $=id=>document.getElementById(id);
 function searchLink(t){return 'https://www.justwatch.com/ng/search?q='+encodeURIComponent(t)}
 function freeFilmCard(m){return '<article class="freeCard" data-freeid="'+m.identifier+'"><div class="poster"><div class="posterFallback">'+m.title+'</div><span class="year">'+(m.year||'Classic')+'</span></div><div class="freeInfo"><h3>'+m.title+'</h3><p>Internet Archive · MP4 available</p></div></article>'}
