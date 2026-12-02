@@ -1,90 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080a10">
-<meta name="description" content="Discover the latest 2026 action movies and open official streaming services from NETFLI FREE.">
-<title>NETFLI FREE | 2026 Action Movies</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a10"><title>NETFLI FREE | Watch Movies</title>
 <style>
-:root{--bg:#080a10;--panel:#171c29;--panel2:#202637;--red:#e50914;--muted:#aab1c2;--line:#303749}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}button,input{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}
-header{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#090b12;position:sticky;top:0;z-index:5;border-bottom:1px solid #202637}
-.logo{font-size:25px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.logo span{color:var(--red)}
-nav{display:flex;gap:20px;align-items:center}nav a{color:#fff;text-decoration:none;font-size:14px}.account,.primary{background:var(--red);color:white;border:0;border-radius:6px;padding:12px 18px;font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.hero{min-height:430px;padding:100px 5% 65px;background:radial-gradient(ellipse at 75% 45%,#54151d 0%,#1b1019 27%,#090b12 68%);border-bottom:1px solid #202637}
-.hero-content{max-width:650px}.eyebrow{color:#ff6970;font-size:12px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(40px,7vw,68px);margin:15px 0;line-height:1.04}.hero p{color:#d2d5df;line-height:1.7;max-width:550px}.hero-note{font-size:12px;color:#aab1c2;margin-top:15px}
-main{padding:10px 5% 55px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 15px}.section-head h2{font-size:21px;margin:0}.search{background:var(--panel);border:1px solid #343b4d;color:#fff;padding:12px 14px;border-radius:7px;width:min(300px,55vw)}
-.filters{display:flex;gap:9px;overflow:auto;padding:4px 0 16px}.chip{background:var(--panel);color:#d5d8e1;border:1px solid #303749;padding:9px 15px;border-radius:30px;white-space:nowrap}.chip.active,.chip:hover{background:var(--red);border-color:var(--red);color:white}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.movie{min-width:0;cursor:pointer}.poster{height:260px;border-radius:9px;overflow:hidden;position:relative;background:linear-gradient(145deg,#333b51,#11131c);display:flex;align-items:flex-end;padding:15px;isolation:isolate}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05060c 0%,rgba(5,6,12,.08) 85%);z-index:-1}.poster:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.15),transparent 35%);z-index:-1}
-.poster.apex{background:linear-gradient(145deg,#6d322b,#172c36 55%,#090b12)}.poster.war{background:linear-gradient(145deg,#5b5c50,#26333b 55%,#090b12)}.poster.runner{background:linear-gradient(145deg,#8b3c26,#28202a 55%,#090b12)}.poster.gal{background:linear-gradient(145deg,#39475e,#5b2635 55%,#090b12)}.poster.matchbox{background:linear-gradient(145deg,#b44b22,#263f68 55%,#090b12)}.poster.oneshot{background:linear-gradient(145deg,#59616b,#27313e 55%,#090b12)}
-.poster .poster-title{font-weight:900;font-size:clamp(19px,2vw,27px);line-height:1.02;text-transform:uppercase;text-shadow:0 2px 12px #000;letter-spacing:-.5px}.poster .tag{position:absolute;top:10px;left:10px;background:var(--red);font-size:10px;padding:6px 8px;border-radius:4px;font-weight:bold}.poster .year{position:absolute;top:11px;right:11px;color:#fff;font-size:11px;background:#0008;padding:5px 7px;border-radius:4px}
-.movie h3{font-size:15px;margin:10px 0 5px}.movie small{color:var(--muted);line-height:1.5}.provider{display:inline-block;color:#ff858b;font-size:11px;font-weight:bold;margin-top:6px}
-.notice,.empty{color:var(--muted);padding:12px 0;line-height:1.6}.legal-note{font-size:12px;color:#939bad;line-height:1.6;margin-top:18px}
-footer{text-align:center;color:#8e96a9;border-top:1px solid #252b39;padding:28px 15px;font-size:12px;line-height:1.8}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{background:var(--panel);border:1px solid #303749;border-radius:13px;width:min(540px,100%);padding:25px;position:relative;max-height:90vh;overflow:auto}.close{position:absolute;right:15px;top:12px;background:#303749;color:white;border:0;border-radius:50%;width:34px;height:34px;font-size:20px}
-.detail-art{height:185px;border-radius:8px;display:flex;align-items:flex-end;padding:18px;margin:0 0 20px;background:linear-gradient(145deg,#35445d,#090b12);font-size:28px;font-weight:900;text-transform:uppercase}.dialog h2{margin:8px 0}.dialog p{line-height:1.6}.dialog input{width:100%;padding:13px;margin:8px 0;background:#090b12;border:1px solid #3a4255;color:white;border-radius:6px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff55;padding:11px 17px;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.platform-note{color:#f6c96b;background:#292333;border:1px solid #59465d;border-radius:8px;padding:12px;font-size:13px}
-@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:230px}}
-@media(max-width:600px){header{padding:0 4%;height:60px}.logo{font-size:21px}nav{gap:10px}nav a{font-size:12px}nav a:nth-child(3){display:none}.account{padding:9px 11px;font-size:12px}.hero{min-height:390px;padding:95px 5% 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.poster{height:220px;padding:12px}main{padding-left:4%;padding-right:4%}.section-head h2{font-size:18px}.dialog{padding:20px}.poster .poster-title{font-size:23px}}
-</style>
-</head>
-<body>
-<header><div class="logo">NETFLI<span> FREE</span></div><nav><a href="#home">Home</a><a href="#browse">Movies</a><a href="#mylist">My List</a><button class="account" onclick="openAuth()">Sign In</button></nav></header>
-<section class="hero" id="home"><div class="hero-content"><div class="eyebrow">YOUR ENTERTAINMENT. YOUR WAY.</div><h1>2026 action movies are here.</h1><p>Discover new action films, thrillers and adventures. Choose a movie and continue to its official streaming service to watch, rent or buy.</p><button class="primary" onclick="document.getElementById('browse').scrollIntoView({behavior:'smooth'})">▶ Explore 2026 Movies</button><div class="hero-note">Official streaming links • Netflix • Prime Video • Apple TV</div></div></section>
-<main id="browse">
- <div class="section-head"><h2>Latest 2026 Action Movies</h2><input class="search" id="search" placeholder="Search movie titles..." oninput="render()"></div>
- <div class="filters" id="filters"><button class="chip active" data-category="All">All</button><button class="chip" data-category="Action">Action</button><button class="chip" data-category="Thriller">Thriller</button><button class="chip" data-category="Sci-Fi">Sci-Fi</button><button class="chip" data-category="Adventure">Adventure</button></div>
- <p class="notice" id="loadStatus">Showing selected 2026 films with official streaming-service pages.</p>
- <div class="grid" id="movieGrid"></div><p class="empty" id="empty" hidden>No movies found. Try another search or category.</p>
- <div class="section-head" id="mylist"><h2>My List ❤️</h2></div><div class="grid" id="savedGrid"></div><p class="empty" id="savedEmpty">Your saved movies will appear here.</p>
- <p class="legal-note">NETFLI FREE is a movie discovery website, not a movie host. The Watch button opens the official Netflix, Prime Video or Apple TV page. A subscription, rental or purchase may be required. Streaming catalogues and prices can differ by country, and a title may not be available in every region.</p>
-</main>
-<footer><strong>NETFLI FREE</strong><br>Discover movies and watch through official streaming providers.<br>NETFLI FREE does not host or upload copyrighted films.<br>© <span id="year"></span> NETFLI FREE</footer>
-<div class="modal" id="authModal"><div class="dialog"><button class="close" onclick="closeModal('authModal')">×</button><h2 id="authTitle">Create your free account</h2><p style="color:var(--muted);font-size:13px">This starter version stores demo account details on this device only. It is not a secure online account system.</p><form id="authForm"><input id="email" type="email" required placeholder="Email address"><input id="password" type="password" required minlength="6" placeholder="Password (minimum 6 characters)"><button class="primary" type="submit" id="authSubmit">Create Account</button></form><p style="font-size:13px">Already registered? <a href="#" id="toggleAuth" style="color:#ff6970">Sign in</a></p><p id="authMessage" style="font-size:13px;color:#aab1c2"></p></div></div>
-<div class="modal" id="detailModal"><div class="dialog"><button class="close" onclick="closeModal('detailModal')">×</button><div id="detailArt" class="detail-art"></div><h2 id="detailTitle"></h2><p id="detailInfo" style="color:var(--muted)"></p><p id="detailDesc"></p><p id="providerInfo" style="font-size:13px;color:#ff858b;font-weight:bold"></p><p class="platform-note">You will be taken to the official streaming provider. Sign-in, subscription, rental or purchase may be required. Availability depends on your country.</p><div class="actions"><a id="watchLink" class="primary" href="#" target="_blank" rel="noopener noreferrer">▶ Watch on official platform</a><button class="secondary" id="saveButton" onclick="toggleSave()">＋ My List</button></div></div></div>
+:root{--bg:#080a10;--panel:#171c29;--red:#e50914;--muted:#aab1c2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}header{padding:18px 5%;background:#090b12;position:sticky;top:0;z-index:3;border-bottom:1px solid #252b39}.logo{font-size:24px;font-weight:900}.logo span{color:var(--red)}.hero{padding:55px 5%;background:linear-gradient(110deg,#42121a,#111827 70%)}h1{font-size:clamp(34px,6vw,58px);margin:0 0 12px}.hero p{max-width:650px;color:#ddd;line-height:1.6}main{padding:20px 5% 50px}.bar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}.bar h2{font-size:21px}.search{background:#171c29;border:1px solid #394154;color:white;padding:12px;border-radius:7px;min-width:220px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.movie{background:var(--panel);border:1px solid #272f40;border-radius:9px;overflow:hidden;cursor:pointer}.art{height:190px;padding:15px;display:flex;align-items:end;background:linear-gradient(145deg,#66343a,#182333 70%,#080a10);font-size:23px;font-weight:900;text-transform:uppercase}.info{padding:12px}.info h3{margin:0 0 7px;font-size:15px}.info p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.tag{color:#ff7b81;font-size:11px;margin-top:8px}.notice{color:var(--muted);font-size:13px;line-height:1.6;margin:12px 0 20px}.modal{display:none;position:fixed;inset:0;background:#000e;z-index:9;align-items:center;justify-content:center;padding:12px}.modal.show{display:flex}.dialog{background:#111722;border:1px solid #384154;border-radius:12px;padding:18px;width:min(900px,100%);max-height:95vh;overflow:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.close{background:#333d50;color:white;border:0;border-radius:50%;width:36px;height:36px;font-size:22px}.player{width:100%;max-height:65vh;background:#000;margin-top:12px;border-radius:8px}.primary{background:var(--red);border:0;color:white;padding:12px 17px;border-radius:7px;font-weight:bold}.secondary{background:#30394b;color:white;border:1px solid #59647a;padding:11px 15px;border-radius:7px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.small{font-size:12px;color:#aab1c2;line-height:1.6}footer{padding:25px;text-align:center;color:#8f98aa;border-top:1px solid #252b39;font-size:12px}@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:155px;font-size:18px}.hero{padding:45px 5%}.dialog{padding:12px}}
+</style></head><body>
+<header><div class="logo">NETFLI<span> FREE</span></div></header>
+<section class="hero"><h1>Movies you can watch here.</h1><p>Choose a film and play it inside NETFLI FREE. This catalogue searches Internet Archive for films carrying a public-domain licence marker. Older films may appear; recent commercial releases require a separate streaming licence.</p></section>
+<main><div class="bar"><h2>Free-to-watch movies</h2><input class="search" id="search" placeholder="Search loaded movies..." oninput="filterMovies()"></div><p class="notice" id="status">Loading films with public-domain licence markers from the Internet Archive…</p><div class="grid" id="grid"></div><p class="notice" id="empty" hidden>No matching films found.</p><p class="small">Films are streamed from Internet Archive, not stored by NETFLI FREE. Licence information is supplied by uploaders and may need independent confirmation. Copyright rules vary by country; verify rights before public redistribution or commercial use. If a film has no compatible MP4 file, its player will not start.</p></main>
+<footer>NETFLI FREE · Watch supported films inside this website · © <span id="year"></span></footer>
+<div class="modal" id="watchModal"><div class="dialog"><div class="top"><div><h2 id="filmTitle" style="margin:0 0 5px">Movie</h2><div class="small" id="filmMeta"></div></div><button class="close" onclick="closePlayer()">×</button></div><video class="player" id="video" controls playsinline preload="metadata"></video><p class="small" id="playStatus">Choose play to start the film. Sound is controlled by your device and the video player.</p><div class="actions"><button class="secondary" onclick="closePlayer()">Close player</button><a id="archiveLink" class="secondary" target="_blank" rel="noopener">View Internet Archive record</a></div></div></div>
 <script>
-const movies=[
-{id:'apex-2026',title:'Apex',year:2026,genre:'Thriller',tags:'Action Thriller',cast:'Charlize Theron, Taron Egerton, Eric Bana',provider:'Netflix',desc:'A grieving woman on a solo adventure in the Australian wilderness becomes trapped in a dangerous game with a ruthless killer.',url:'https://www.netflix.com/ng/title/81763251',art:'apex',label:'APEX'},
-{id:'war-machine-2026',title:'War Machine',year:2026,genre:'Sci-Fi',tags:'Action Sci-Fi Military',cast:'Alan Ritchson, Dennis Quaid, Stephan James',provider:'Netflix',desc:'During a final demanding Army Ranger training mission, a combat engineer must lead his unit against a giant otherworldly killing machine.',url:'https://www.netflix.com/ng/title/81768525',art:'war',label:'WAR MACHINE'},
-{id:'runner-2026',title:'Runner',year:2026,genre:'Action',tags:'Action Comedy',cast:'Alan Ritchson, Owen Wilson, Rodrigo Santoro',provider:'Prime Video',desc:'A former soldier and an unlikely partner become targets of a ruthless cartel while racing to complete a critical medical delivery.',url:'https://www.primevideo.com/region/na/detail/0HTDZ1T8LF4RDMU20ENQA9PAVX',art:'runner',label:'RUNNER'},
-{id:'the-runner-2026',title:'The Runner',year:2026,genre:'Thriller',tags:'Action Thriller',cast:'Gal Gadot, Damian Lewis',provider:'Prime Video',desc:'A London lawyer receives a devastating call that her son has been taken. She must keep running, follow instructions and trust no one to save him.',url:'https://www.primevideo.com/region/na/detail/0MHL3PDMP9F9YY88VUUWRW1A4W',art:'gal',label:'THE RUNNER'},
-{id:'matchbox-2026',title:'Matchbox The Movie',year:2026,genre:'Adventure',tags:'Action Adventure Comedy',cast:'John Cena, Jessica Biel, Sam Richardson',provider:'Apple TV',desc:'A group of childhood friends reunite and become caught up in a dangerous international plot that sends them on a globe-spanning mission.',url:'https://tv.apple.com/us/movie/matchbox-the-movie/umc.cmc.31qa8j1tn2cnpyk3fx43w928d',art:'matchbox',label:'MATCHBOX'},
-{id:'one-last-shot-2026',title:'One Last Shot',year:2026,genre:'Action',tags:'Action Thriller',cast:'Scott Adkins, Steven Cree, Hannah Ware, Dolph Lundgren',provider:'Apple TV',desc:'A Navy SEAL is called back into action when a former comrade takes control of a nuclear bunker and threatens national security.',url:'https://tv.apple.com/us/movie/one-last-shot/umc.cmc.622wznshvbrxtaev3slie37ii',art:'oneshot',label:'ONE LAST SHOT'}
-];
-let category='All',selected=null,isLogin=false;
-const saved=()=>{try{return JSON.parse(localStorage.getItem('netfliSaved')||'[]')}catch{return []}};
-function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function card(m){return '<article class="movie" data-movie-id="'+escapeHtml(m.id)+'" role="button" tabindex="0" aria-label="Open '+escapeHtml(m.title)+'"><div class="poster '+m.art+'"><span class="tag">'+escapeHtml(m.provider)+'</span><span class="year">2026</span><div class="poster-title">'+escapeHtml(m.label)+'</div></div><h3>'+escapeHtml(m.title)+'</h3><small>'+escapeHtml(m.tags)+' · '+m.year+'</small><br><span class="provider">Watch on '+escapeHtml(m.provider)+' ↗</span></article>'}
-function render(){
- const q=document.getElementById('search').value.toLowerCase();
- const list=movies.filter(m=>(category==='All'||m.genre===category||m.tags.includes(category))&&(m.title+' '+m.tags+' '+m.cast+' '+m.provider).toLowerCase().includes(q));
- document.getElementById('movieGrid').innerHTML=list.map(card).join('');
- document.getElementById('empty').hidden=list.length>0;
- const favourites=movies.filter(m=>saved().includes(m.id));
- document.getElementById('savedGrid').innerHTML=favourites.map(card).join('');
- document.getElementById('savedEmpty').hidden=favourites.length>0;
+const API='https://archive.org/advancedsearch.php?q=collection:feature_films%20AND%20mediatype:movies%20AND%20licenseurl:*publicdomain*&fl[]=identifier,title,year,licenseurl&sort[]=downloads%20desc&rows=50&page=1&output=json';
+let movies=[],activeUrl='';
+const $=id=>document.getElementById(id);
+function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(m){return '<article class="movie" data-id="'+esc(m.identifier)+'" tabindex="0" role="button"><div class="art">'+esc(m.title)+'</div><div class="info"><h3>'+esc(m.title)+'</h3><p>'+(m.year?esc(m.year):'Year not listed')+' · Internet Archive</p><div class="tag">▶ PLAY INSIDE NETFLI FREE</div></div></article>'}
+function render(list=movies){$('grid').innerHTML=list.map(card).join('');$('empty').hidden=list.length!==0}
+function filterMovies(){const q=$('search').value.toLowerCase();render(movies.filter(m=>(m.title+' '+m.year).toLowerCase().includes(q)))}
+async function loadMovies(){
+ try{
+  const res=await fetch(API);if(!res.ok)throw Error('Archive search returned '+res.status);
+  const data=await res.json();const docs=data.response?.docs||[];
+  $('status').textContent='Found '+docs.length+' archive records. Checking each record for a playable MP4 and a public-domain licence marker…';
+  const checks=await Promise.all(docs.map(async d=>{
+   try{
+    const mr=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier));if(!mr.ok)return null;
+    const meta=await mr.json();const lic=String(meta.metadata?.licenseurl||d.licenseurl||'').toLowerCase();
+    if(!(lic.includes('publicdomain')||lic.includes('public domain')))return null;
+    const files=meta.files||[];
+    const file=files.find(f=>/\.mp4$/i.test(f.name||'')&&!/\.thumbs\//i.test(f.name||'')&&Number(f.size||0)>1000000);
+    if(!file)return null;
+    return {...d,videoUrl:'https://archive.org/download/'+encodeURIComponent(d.identifier)+'/'+file.name.split('/').map(encodeURIComponent).join('/'),archiveUrl:'https://archive.org/details/'+encodeURIComponent(d.identifier),license:lic};
+   }catch{return null}
+  }));
+  movies=checks.filter(Boolean);render();
+  $('status').textContent=movies.length?'Ready: '+movies.length+' films have both a public-domain licence marker and an MP4 file. Tap a title to play it here.':'No compatible films were found in this search. Try again later.';
+ }catch(err){$('status').textContent='Could not load the movie catalogue. Check your internet connection and refresh. ('+err.message+')'}
 }
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.category;render()}));
-function showMovie(id){
- selected=movies.find(m=>m.id===id);if(!selected)return;
- const art=document.getElementById('detailArt');art.className='detail-art '+selected.art;art.textContent=selected.label;
- document.getElementById('detailTitle').textContent=selected.title;
- document.getElementById('detailInfo').textContent=selected.genre+' · '+selected.year+' · '+selected.cast;
- document.getElementById('detailDesc').textContent=selected.desc;
- document.getElementById('providerInfo').textContent='Official provider: '+selected.provider;
- const link=document.getElementById('watchLink');link.href=selected.url;link.textContent='▶ Watch on '+selected.provider;
- updateSaveButton();document.getElementById('detailModal').classList.add('show');
+function openPlayer(id){
+ const m=movies.find(x=>x.identifier===id);if(!m)return;
+ $('filmTitle').textContent=m.title;$('filmMeta').textContent=(m.year||'Year not listed')+' · Internet Archive · MP4';
+ $('archiveLink').href=m.archiveUrl;$('playStatus').textContent='Loading video…';
+ const v=$('video');v.pause();v.removeAttribute('src');v.load();v.src=m.videoUrl;v.load();
+ $('watchModal').classList.add('show');
+ const p=v.play();if(p&&p.then)p.then(()=>{$('playStatus').textContent='Now playing inside NETFLI FREE. Use the player controls for sound and fullscreen.'}).catch(()=>{$('playStatus').textContent='Video is ready. Tap the play button in the player. If it does not load, open the Internet Archive record to check the source file.'});
 }
-function handleMovieCardActivation(event){const item=event.target.closest('.movie[data-movie-id]');if(item)showMovie(item.dataset.movieId)}
-['movieGrid','savedGrid'].forEach(id=>{const grid=document.getElementById(id);grid.addEventListener('click',handleMovieCardActivation);grid.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){const item=event.target.closest('.movie[data-movie-id]');if(item){event.preventDefault();showMovie(item.dataset.movieId)}}})});
-function updateSaveButton(){document.getElementById('saveButton').textContent=saved().includes(selected.id)?'✓ Saved to My List':'＋ My List'}
-function toggleSave(){let a=saved();a=a.includes(selected.id)?a.filter(x=>x!==selected.id):[...a,selected.id];localStorage.setItem('netfliSaved',JSON.stringify(a));updateSaveButton();render()}
-function openAuth(){document.getElementById('authModal').classList.add('show')}
-function closeModal(id){document.getElementById(id).classList.remove('show')}
-document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',event=>{if(event.target===modal)modal.classList.remove('show')}));
-document.getElementById('toggleAuth').onclick=e=>{e.preventDefault();isLogin=!isLogin;document.getElementById('authTitle').textContent=isLogin?'Welcome Back':'Create your free account';document.getElementById('authSubmit').textContent=isLogin?'Sign In':'Create Account';document.getElementById('toggleAuth').textContent=isLogin?'Create account':'Sign in';document.getElementById('authMessage').textContent=''};
-document.getElementById('authForm').onsubmit=e=>{e.preventDefault();const email=document.getElementById('email').value.trim().toLowerCase(),password=document.getElementById('password').value;let users;try{users=JSON.parse(localStorage.getItem('netfliUsers')||'{}')}catch{users={}}if(isLogin){document.getElementById('authMessage').textContent=users[email]===password?'Demo sign-in successful.':'Account not found or password incorrect.'}else if(users[email]){document.getElementById('authMessage').textContent='This email is already registered. Please sign in.'}else{users[email]=password;localStorage.setItem('netfliUsers',JSON.stringify(users));document.getElementById('authMessage').textContent='Demo account created on this device only.'}};
-document.getElementById('year').textContent=new Date().getFullYear();render();
-</script>
-</body></html>
+function closePlayer(){const v=$('video');v.pause();v.removeAttribute('src');v.load();$('watchModal').classList.remove('show')}
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.movie');if(c)openPlayer(c.dataset.id)});
+$('grid').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.movie');if(c){e.preventDefault();openPlayer(c.dataset.id)}}});
+$('watchModal').addEventListener('click',e=>{if(e.target===$('watchModal'))closePlayer()});
+$('year').textContent=new Date().getFullYear();loadMovies();
+</script></body></html>
