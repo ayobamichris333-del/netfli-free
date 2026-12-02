@@ -59,13 +59,13 @@ function categoryFor(m){const s=(textValue(m.subject)+' '+textValue(m.descriptio
 async function loadMovies(){
  const status=document.getElementById('loadStatus');
  try{
-  const params=new URLSearchParams({q:'collection:prelinger AND mediatype:movies',output:'json',rows:'36','sort[]':'downloads desc'});
+  const params=new URLSearchParams({q:'collection:prelinger AND mediatype:movies AND licenseurl:*publicdomain*',output:'json',rows:'36','sort[]':'downloads desc'});
   ['identifier','title','year','description','creator','licenseurl','rights','subject'].forEach(f=>params.append('fl[]',f));
   const res=await fetch(IA_SEARCH+'?'+params.toString());if(!res.ok)throw new Error('Search request failed');
   const data=await res.json();const docs=data.response?.docs||[];
   movies=docs.map((d,i)=>({id:d.identifier,title:safeText(d.title)||d.identifier,year:d.year||'Classic',genre:categoryFor(d),desc:safeText(d.description)||'View the source archive record for more information.',creator:textValue(d.creator),license:textValue(d.licenseurl),rights:textValue(d.rights),poster:'https://archive.org/services/img/'+encodeURIComponent(d.identifier),identifier:d.identifier,source:'https://archive.org/details/'+encodeURIComponent(d.identifier),tag:'ARCHIVE'}));
   if(!movies.length)throw new Error('No films were returned');
-  status.textContent='Showing films from the Internet Archive Prelinger collection. Open a film to check its rights information and available video file.';
+  status.textContent='Showing films with an explicit Creative Commons public-domain dedication in the Internet Archive Prelinger collection. Open a film to load its available video file.';
   render();
  }catch(err){status.textContent='The online catalogue could not load right now. Please check your connection and reload the page.';document.getElementById('empty').hidden=false;}
 }
@@ -102,7 +102,7 @@ async function playMovie(){
   const res=await fetch('https://archive.org/metadata/'+encodeURIComponent(selected.identifier));if(!res.ok)throw new Error('Could not read source metadata');
   const meta=await res.json();const m=meta.metadata||{};
   const licence=String(m.licenseurl||'').toLowerCase(),rights=String(m.rights||'').toLowerCase();
-  const approved=/creativecommons\.org\/publicdomain\/mark\/1\.0|creativecommons\.org\/licenses\/(by|by-sa|zero)\//.test(licence)||/public domain/.test(rights);
+  const approved=/creativecommons\.org\/(publicdomain\/mark\/1\.0|licenses\/publicdomain\/|licenses\/(by|by-sa|zero)\/)/.test(licence)||/public domain/.test(rights);
   if(!approved){notice.textContent='Playback is unavailable for this title because its archive record does not show a clear public-domain or suitable Creative Commons licence. Use “Open source page” to review the rights and available formats. NETFLI FREE will only play films with verified reuse rights.';return}
   const files=meta.files||[];const file=files.find(f=>String(f.name||'').toLowerCase().endsWith('.mp4')&&/mpeg4|h\.264|mp4/i.test(String(f.format||'')));
   if(!file){notice.textContent='No compatible MP4 video file was found for this film. Open the source page to view available formats.';return}
