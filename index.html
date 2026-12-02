@@ -69,7 +69,7 @@ async function loadMovies(){
   render();
  }catch(err){status.textContent='The online catalogue could not load right now. Please check your connection and reload the page.';document.getElementById('empty').hidden=false;}
 }
-function card(m){return '<article class="movie" onclick="showMovie('+JSON.stringify(m.id)+')"><div class="poster"><img src="'+m.poster+'" alt="'+escapeHtml(m.title)+'" loading="lazy" onerror="this.src=\'https://placehold.co/480x700/202637/ffffff?text=Film\'"><span class="tag">'+m.tag+'</span></div><h3>'+escapeHtml(m.title)+'</h3><small>'+escapeHtml(m.genre)+' · '+escapeHtml(m.year)+'</small></article>'}
+function card(m){return '<article class="movie" data-movie-id="'+escapeHtml(m.id)+'" role="button" tabindex="0" aria-label="Open '+escapeHtml(m.title)+'"><div class="poster"><img src="'+m.poster+'" alt="'+escapeHtml(m.title)+'" loading="lazy" onerror="this.src=\'https://placehold.co/480x700/202637/ffffff?text=Film\'"><span class="tag">'+m.tag+'</span></div><h3>'+escapeHtml(m.title)+'</h3><small>'+escapeHtml(m.genre)+' · '+escapeHtml(m.year)+'</small></article>'}
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
  const q=document.getElementById('search').value.toLowerCase();
@@ -81,6 +81,8 @@ function render(){
  document.getElementById('savedEmpty').hidden=favourites.length>0;
 }
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.category;render()}));
+function handleMovieCardActivation(event){const card=event.target.closest('.movie[data-movie-id]');if(!card)return;showMovie(card.dataset.movieId)}
+['movieGrid','savedGrid'].forEach(id=>{const grid=document.getElementById(id);grid.addEventListener('click',handleMovieCardActivation);grid.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){const card=event.target.closest('.movie[data-movie-id]');if(card){event.preventDefault();showMovie(card.dataset.movieId)}}})});
 function showMovie(id){
  selected=movies.find(m=>m.id===id);if(!selected)return;
  document.getElementById('detailPoster').src=selected.poster;document.getElementById('detailTitle').textContent=selected.title;
